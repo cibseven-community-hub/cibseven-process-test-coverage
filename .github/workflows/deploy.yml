@@ -46,7 +46,6 @@ jobs:
       - name: Build and deploy SNAPSHOT / Release
         uses: cibseven-community-hub/community-action-maven-release@CIB7-1179 # TEMP: test branch, back to @v1 before merging
         with:
-          deploy-to-artifacts: false # TEMP: test 1, build and scan only
           # Empty unless the workflow runs for a GitHub release.
           release-version: ${{ github.event.release.tag_name }}
           maven-build-options: license:check-file-header
