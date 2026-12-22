@@ -386,10 +386,9 @@
     </licenses>
 
     <scm>
-        <connection>scm:git:git@github.com:cibseven-community-hub/cibseven-process-test-coverage.git</connection>
-        <url>scm:git:git@github.com:cibseven-community-hub/cibseven-process-test-coverage.git</url>
-        <developerConnection>scm:git:git@github.com:cibseven-community-hub/cibseven-process-test-coverage.git
-        </developerConnection>
+        <connection>scm:git:https://github.com/cibseven-community-hub/cibseven-process-test-coverage.git</connection>
+        <developerConnection>scm:git:git@github.com:cibseven-community-hub/cibseven-process-test-coverage.git</developerConnection>
+        <url>https://github.com/cibseven-community-hub/cibseven-process-test-coverage</url>
         <tag>HEAD</tag>
     </scm>
 
