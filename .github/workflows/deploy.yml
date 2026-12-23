@@ -25,12 +25,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # TEMP: test of environment secrets, remove before merging
+  check-environment-secret:
+    runs-on: ubuntu-24.04
+    environment: test environment
+    permissions: {}
+    steps:
+      - name: Check environment secret DUMMY_MAIN_ENVIRONMENT
+        env:
+          DUMMY_MAIN_ENVIRONMENT: ${{ secrets.DUMMY_MAIN_ENVIRONMENT }}
+        run: |
+          if [[ -n "${DUMMY_MAIN_ENVIRONMENT}" ]]; then
+            echo "::notice::The environment secret DUMMY_MAIN_ENVIRONMENT is available (${#DUMMY_MAIN_ENVIRONMENT} characters)."
+          else
+            echo "::warning::The environment secret DUMMY_MAIN_ENVIRONMENT is not available."
+          fi
+
   publish:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       security-events: write # upload the Trivy results to code scanning
     steps:
+      - name: Check organization secret DUMMY # TEMP: test of organization secrets, remove before merging
+        env:
+          DUMMY: ${{ secrets.DUMMY }}
+        run: |
+          if [[ -n "${DUMMY}" ]]; then
+            echo "::notice::The organization secret DUMMY is available (${#DUMMY} characters)."
+          else
+            echo "::warning::The organization secret DUMMY is not available."
+          fi
+
       - name: Check out code
         uses: actions/checkout@v5
         with:
