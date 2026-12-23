@@ -43,6 +43,7 @@ jobs:
 
   publish:
     runs-on: ubuntu-24.04
+    environment: test environment # TEMP: test of the Nexus secrets, remove before merging
     permissions:
       contents: read
       security-events: write # upload the Trivy results to code scanning
